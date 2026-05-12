@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Capicúa25" />
+  <meta name="theme-color" content="#0e0e13" />
+  <title>Capicúa25 — Marcador de Dominó</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <h1>Capicúa25</h1>
+      <span class="sub">Marcador de Dominó</span>
+    </div>
+    <div class="header-controls"></div>
+  </header>
+
+  <!-- CONFIGURATION PANEL -->
+  <div class="panel" id="configPanel">
+    <div class="panel-title">⚙ Configuración</div>
+
+    <div class="config-grid">
+      <div class="field">
+        <label>Cant. jugadores / equipos</label>
+        <input id="numPlayers" type="number" min="2" max="8" placeholder="2–8" value="2" />
+      </div>
+      <div class="field">
+        <label>Puntaje máximo</label>
+        <input id="maxScore" type="number" min="50" max="1000" placeholder="200" value="200" />
+      </div>
+    </div>
+
+    <!-- Player name inputs -->
+    <div id="playerNames" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:20px;"></div>
+
+    <!-- Quick pts config -->
+    <div style="margin-bottom:20px;">
+      <div class="quick-label" style="margin-bottom:8px;">Tipo de jugada rápida</div>
+      <div class="quick-group">
+        <button class="quick-btn active" onclick="setQuick(25)">25 pts</button>
+        <button class="quick-btn" onclick="setQuick(30)">30 pts</button>
+        <button class="quick-btn" onclick="setQuick(100)">100 pts</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-primary" onclick="startGame()">🎲 Iniciar Juego</button>
+      <button class="btn btn-ghost" onclick="resetConfig()">↺ Limpiar</button>
+    </div>
+  </div>
+
+  <!-- SCOREBOARD -->
+  <div class="section-gap" id="scoreboard">
+
+    <div class="panel">
+      <div class="panel-title" style="flex-wrap:wrap;gap:10px;justify-content:space-between;">
+        <span>🎯 Marcador</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="showConfig()">⚙ Config</button>
+          <button class="btn btn-danger btn-sm" onclick="resetGame()">↺ Reiniciar</button>
+        </div>
+      </div>
+
+      <!-- Meta info bar -->
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px;">
+        <span style="color:var(--text3);font-family:'Courier New',monospace;font-size:.82rem;">
+          Meta: <strong id="metaDisplay" style="color:var(--accent);">200</strong> pts
+        </span>
+        <span style="color:var(--text3);font-family:'Courier New',monospace;font-size:.82rem;">
+          Ronda: <strong id="roundDisplay" style="color:var(--text);">1</strong>
+        </span>
+        <span style="color:var(--text3);font-family:'Courier New',monospace;font-size:.82rem;">
+          <strong id="quickDisplay" style="color:var(--accent2);">Pase</strong>
+          <strong id="quickPtsDisplay" style="color:var(--text);">25pts</strong>
+        </span>
+      </div>
+
+      <div class="scores-grid" id="scoresGrid"></div>
+    </div>
+
+    <!-- History -->
+    <div class="panel section-gap">
+      <div class="panel-title" style="justify-content:space-between;">
+        <span>📋 Historial</span>
+        <button class="btn btn-ghost btn-sm" onclick="clearHistory()">Limpiar</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div style="color:var(--text3);font-size:.85rem;padding:8px 0;">Aún no hay movimientos.</div>
+      </div>
+    </div>
+
+  </div><!-- /scoreboard -->
+</div><!-- /app -->
+
+<!-- WINNER MODAL -->
+<div class="modal-overlay" id="winnerModal">
+  <div class="modal">
+    <div class="trophy">🏆</div>
+    <h2>¡Capicúa!</h2>
+    <p>¡Ganador!</p>
+    <div class="winner-name" id="winnerName">—</div>
+    <div class="winner-score" id="winnerScore">0</div>
+    <p style="margin-top:4px;">puntos</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:24px;">
+      <button class="btn btn-primary" onclick="closeModal();resetGame();">🎲 Nueva partida</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Ver marcador</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
